@@ -35,7 +35,7 @@
       <h1>Privacy Policy</h1>
       <p class="doc-meta">
         For the German Word Search app on iOS, iPadOS and Android.<br>
-        Last updated <span class="placeholder">September 17, 2026</span> ·
+        Last updated <span class="placeholder">September 29, 2026</span> ·
         Published by <span class="placeholder">Aralel GmbH</span>
       </p>
     </div>
@@ -77,7 +77,7 @@
     <h2 id="collect">1. What the app collects</h2>
     <p>
       The table below is the complete list. Some of it differs between platforms, because the iOS and
-      Android versions don't use the same crash-reporting tools.
+      Android versions don't use exactly the same crash-reporting tools.
     </p>
     <div class="table-scroll">
       <table>
@@ -108,7 +108,7 @@
           <tr>
             <td>Crash reports and performance traces</td>
             <td>To find and fix crashes and slowdowns</td>
-            <td><strong>Android only</strong> (Firebase Crashlytics, Firebase Performance, Sentry). The iOS app has no crash-reporting service.</td>
+            <td>Both, only while data collection is on. Android: Firebase Crashlytics, Firebase Performance, Sentry. iOS: Sentry only.</td>
           </tr>
         </tbody>
       </table>
@@ -176,9 +176,12 @@
         only if a reporting endpoint is configured for the build you installed.
       </li>
       <li>
-        <strong>Crash and performance reports (Android only).</strong> Firebase Crashlytics, Firebase
-        Performance Monitoring and Sentry record crashes, error traces and timing data. Switching data
-        collection off disables Crashlytics collection and shuts the Sentry SDK down entirely.
+        <strong>Crash and performance reports.</strong> On Android, Firebase Crashlytics, Firebase
+        Performance Monitoring and Sentry record crashes, error traces and timing data. On iOS and
+        iPadOS, Sentry records crashes, app hangs and a sample of timing data, together with the device
+        model, operating-system version and app version. No IP address, screenshots or anything you
+        typed is attached. Switching data collection off disables Crashlytics collection and shuts the
+        Sentry SDK down entirely.
       </li>
       <li>
         <strong>Wrong-answer reports.</strong> If you tap "report wrong answer" in a quiz, the word, its
@@ -243,7 +246,7 @@
       <li><strong>Apple</strong> — App Store purchases, Game Center, on-device translation and speech. <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple Privacy Policy</a></li>
       <li><strong>Google Play</strong> — Android purchases, Play Games, ML Kit on-device translation. <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></li>
       <li><strong>Firebase Crashlytics and Performance Monitoring</strong> (Android) — crash and performance reporting. <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">Firebase Privacy</a></li>
-      <li><strong>Sentry</strong> (Android) — error reporting. <a href="https://sentry.io/privacy/" rel="noopener noreferrer">Sentry Privacy Policy</a></li>
+      <li><strong>Sentry</strong> (iOS and Android) — crash and error reporting. <a href="https://sentry.io/privacy/" rel="noopener noreferrer">Sentry Privacy Policy</a></li>
     </ul>
     <p>
       These providers process data on servers that may be outside your country, including in the United
