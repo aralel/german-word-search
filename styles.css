@@ -161,6 +161,7 @@ a { color: var(--accent); }
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--ink);
+  text-wrap: nowrap;
   text-decoration: none;
 }
 .brand-mark {
@@ -442,9 +443,117 @@ section { padding-block: clamp(40px, 6vw, 72px); }
   color: var(--ink);
 }
 
+/* ---------- Landing page ---------- */
+/* Navy and gold come from the app icon and the store artwork. */
+.hero--night {
+  --night-ink: #ffffff;
+  --night-soft: #cdd4e4;
+  background: radial-gradient(circle at 70% 40%, #123478, #051034 75%);
+  color: var(--night-ink);
+  overflow: hidden;
+}
+.hero--night p.lede, .hero--night .hero-copy p.lede, .hero--night .note { color: var(--night-soft); }
+.hero-copy h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+/* Every badge has the same size: two per row, four per row in the closing section on wide screens. */
+.store-row { display: grid; grid-template-columns: repeat(2, minmax(0, 168px)); gap: 12px; width: 100%; }
+.closing-cta .store-row { grid-template-columns: repeat(4, 168px); }
+.store-badge {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 168 / 49;
+  overflow: hidden;
+  background: #000000;
+  border: 1px solid #a6a6a6;
+  border-radius: 8px;
+}
+/* The official files differ slightly in proportion. Clipping their outline leaves ours as the only one. */
+.store-badge img { display: block; width: 100%; height: auto; clip-path: inset(2px round 6px); }
+.store-badge--testflight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 600 1.25rem/1.05 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.store-badge--testflight img { width: 24px; height: 28px; clip-path: none; }
+.store-badge--testflight small { display: block; font-size: 0.68rem; font-weight: 500; margin-bottom: 1px; }
+.brand-icon { border-radius: 8px; }
+
+.shot-strip {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 4px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.shot-strip li { flex: 0 0 270px; scroll-snap-align: start; }
+.shot-strip img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.shot-strip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hero--night .btn:focus-visible, .hero--night a:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }
+
+.hero-phones { position: relative; display: flex; justify-content: center; align-items: center; }
+.phone {
+  width: min(52%, 260px);
+  height: auto;
+  border-radius: 30px;
+  border: 5px solid #0b0d14;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.phone--back { margin-right: -14%; transform: translateY(-18px); }
+.phone--front { position: relative; transform: translateY(18px); }
+
+.nav-cta {
+  background: #ffcc00;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.site-nav .nav-cta, .site-nav .nav-cta:hover { color: #1c1c1e; }
+.landing .site-nav { align-items: center; }
+.landing section { scroll-margin-top: 64px; }
+
+.play-grid { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.play-grid .section-head { margin-bottom: 0; }
+.band { background: var(--surface-sunken); }
+
+.rules { width: 100%; min-width: 520px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rules caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+.rules th, .rules td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--hairline); }
+.article { display: inline-block; min-width: 48px; padding: 2px 10px; border-radius: 7px; font-weight: 700; text-align: center; }
+.article--der { background: #1c1c1e; color: #ffcc00; }
+.article--die { background: #dd0000; color: #ffffff; }
+.article--das { background: #ffcc00; color: #1c1c1e; }
+.after-table { margin-top: 20px; max-width: 65ch; }
+
+.landing .levels, .themes { list-style: none; margin: 0; padding: 0; }
+.subhead { font-size: 1.5rem; margin: 44px 0 20px; }
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px 28px; }
+.themes h3 { font-family: var(--body); font-weight: 700; font-size: 1.02rem; }
+.themes p { color: var(--ink-soft); font-size: 0.97rem; }
+
+.faq details { border-bottom: 1px solid var(--hairline); }
+.faq summary { padding: 16px 0; font-weight: 700; cursor: pointer; }
+.faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.faq details p { padding-bottom: 18px; color: var(--ink-soft); }
+
+.closing-grid { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.closing-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.download-qr { margin: 0; text-align: center; }
+.download-qr img { display: block; margin: 0 auto 10px; border-radius: 10px; background: #ffffff; }
+.download-qr figcaption { font-size: 0.92rem; color: var(--night-soft); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid, .play-grid { grid-template-columns: 1fr; }
+  .download-qr { display: none; }
+  .closing-cta .store-row { grid-template-columns: repeat(2, minmax(0, 168px)); }
+  .closing-copy { width: 100%; }
   .round { grid-template-columns: 1fr; gap: 18px; }
   .levels { grid-template-columns: repeat(3, 1fr); }
   .shots { grid-template-columns: repeat(2, 1fr); }
@@ -453,8 +562,16 @@ section { padding-block: clamp(40px, 6vw, 72px); }
 
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .nav-optional { display: none; }
+  .shot-strip li { flex-basis: 230px; }
   .site-nav { gap: 14px; font-size: 0.9rem; }
   .levels { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 370px) {
+  .store-badge--testflight { gap: 7px; padding-left: 9px; font-size: 1.02rem; }
+  .store-badge--testflight img { width: 19px; height: 22px; }
+  .store-badge--testflight small { font-size: 0.58rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
